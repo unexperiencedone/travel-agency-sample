@@ -64,27 +64,38 @@ export function PostcardTable({ cards, bounds }: { cards: Postcard[]; bounds: Re
   );
 }
 
-/** Phones: one postcard at a time. Swipe it or press the button. */
+/** Rows that a short phone screen has no room for are left out. */
+const ROWS = [
+  { className: "", tilt: -1.2 },
+  { className: "[@media(max-height:567px)]:hidden", tilt: 1 },
+  { className: "[@media(max-height:649px)]:hidden", tilt: -0.6 },
+];
+
+/** Phones: up to three postcards. Swipe them or press the button for other places. */
 export function PostcardStrip({ cards }: { cards: Postcard[] }) {
   const { at, shuffle, count } = useDeck(cards);
   const dragged = useRef(false);
-  const c = at(0);
-  if (!c) return null;
+  const shown = ROWS.slice(0, count).map((row, i) => ({ ...row, card: at(i)! }));
+  if (!shown.length) return null;
   return (
     <div className="flex w-full items-center gap-2 lg:hidden">
-      <motion.div key={c.slug} drag="x" dragSnapToOrigin dragElastic={0.5} initial={{ opacity: 0, x: 40, rotate: 3 }} animate={{ opacity: 1, x: 0, rotate: -1.5 }}
+      <motion.ul key={shown.map((s) => s.card.slug).join()} aria-label="Places for this mood" drag="x" dragSnapToOrigin dragElastic={0.5} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }}
         onPointerDown={() => { dragged.current = false; }} onDragStart={() => { dragged.current = true; }}
-        onDragEnd={(_, info) => { if (Math.abs(info.offset.x) > 60 && count > 1) shuffle(); }} className="min-w-0 flex-1 touch-pan-y">
-        <Link href={`/destinations/${c.slug}`} draggable={false} onClick={(e) => { if (dragged.current) e.preventDefault(); }}
-          className="flex items-center gap-3 bg-white p-2 shadow-[0_10px_22px_-10px_rgb(16_33_63/0.55)]">
-          <span className="relative size-16 shrink-0 bg-line"><Image src={photo(c.slug)} alt="" fill sizes="64px" draggable={false} className="photo object-cover" /></span>
-          <span className="min-w-0">
-            <span className="block truncate font-note text-2xl font-bold leading-none">{c.name}</span>
-            <span className="text-xs font-semibold text-slate">{c.nights} nights from {rupees(c.price)}</span>
-          </span>
-        </Link>
-      </motion.div>
-      <button type="button" onClick={shuffle} aria-label="Show another place" className="grid size-12 shrink-0 place-items-center rounded-full bg-marigold text-[#10213f] active:scale-95"><ArrowsClockwise size={22} weight="bold" /></button>
+        onDragEnd={(_, info) => { if (Math.abs(info.offset.x) > 60 && count > 1) shuffle(); }} className="grid min-w-0 flex-1 touch-pan-y gap-2">
+        {shown.map(({ card: c, className, tilt }) => (
+          <li key={c.slug} className={className} style={{ rotate: `${tilt}deg` }}>
+            <Link href={`/destinations/${c.slug}`} draggable={false} onClick={(e) => { if (dragged.current) e.preventDefault(); }}
+              className="flex items-center gap-3 bg-white p-1.5 shadow-[0_10px_22px_-10px_rgb(16_33_63/0.55)]">
+              <span className="relative size-14 shrink-0 bg-line [@media(max-width:359px)]:size-11"><Image src={photo(c.slug)} alt="" fill sizes="56px" draggable={false} className="photo object-cover" /></span>
+              <span className="min-w-0">
+                <span className="block truncate font-note text-2xl font-bold leading-none">{c.name}</span>
+                <span className="block whitespace-nowrap text-xs font-semibold text-slate [@media(max-width:359px)]:text-[0.625rem]">{c.nights} nights from {rupees(c.price)}</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </motion.ul>
+      <button type="button" onClick={shuffle} aria-label="Show other places" className="grid size-12 shrink-0 place-items-center rounded-full bg-marigold text-[#10213f] active:scale-95"><ArrowsClockwise size={22} weight="bold" /></button>
     </div>
   );
 }
