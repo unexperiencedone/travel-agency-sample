@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Dock, Footer, Header } from "@/components/Chrome";
 import { PageTransition } from "@/components/PageTransition";
 import { PrefsProvider } from "@/components/Prefs";
+import { Sounds } from "@/components/Sounds";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = {
   viewportFit: "cover",
-  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f6f8fc" }, { media: "(prefers-color-scheme: dark)", color: "#0b1427" }],
+  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f6f8fc" }, { media: "(prefers-color-scheme: dark)", color: "#141414" }],
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en-IN" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
         <PrefsProvider>
+          <Sounds />
           <a href="#main" className="btn btn-primary fixed left-4 top-2 z-50 -translate-y-24 focus:translate-y-0">Skip to content</a>
           <Header />
           <main id="main" className="overflow-x-clip">

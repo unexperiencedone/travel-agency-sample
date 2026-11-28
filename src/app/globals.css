@@ -4,6 +4,7 @@
 @font-face { font-family: "Bricolage"; src: url("/fonts/bricolage-grotesque-latin-ext-wght.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1EFF, U+20A0-20C0; }
 @font-face { font-family: "Instrument"; src: url("/fonts/instrument-sans-latin-wght.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2122, U+2191, U+2193, U+2212; }
 @font-face { font-family: "Instrument"; src: url("/fonts/instrument-sans-latin-ext-wght.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1EFF, U+20A0-20C0; }
+@font-face { font-family: "Pixelify Sans"; src: url("/fonts/pixelify-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "Caveat"; src: url("/fonts/caveat-latin-wght.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 
 :root {
@@ -18,17 +19,27 @@
   --marigold: #ffd25a;
   --slate: #52607a;
   --line: #d9e0ee;
+  /* Selected states: checkboxes, sliders, the current page in the menus. */
+  --pick: var(--blue);
+  /* Dark panels that sit on the page: Pip's notes, the destination tabs. */
+  --deep: #10213f;
+  --sign-shadow: rgb(16 33 63 / .16);
 }
+/* Night: neutral greys with no blue or purple cast. Links and focus rings use a light grey accent; selected states
+   and the main buttons use marigold. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --ink: #eaf0fc;
-    --sky: #0b1427;
-    --paper: #131f38;
-    --blue: #8da2ff;
-    --on-blue: #0b1427;
-    --palm: #5fd3b4;
-    --slate: #a9b6d0;
-    --line: #27375a;
+    --ink: #ededeb;
+    --sky: #141414;
+    --paper: #1f1f1f;
+    --blue: #d2d2cf;
+    --on-blue: #141414;
+    --palm: #7fcfa8;
+    --slate: #a3a3a0;
+    --line: #363636;
+    --pick: var(--marigold);
+    --deep: #2a2a2a;
+    --sign-shadow: rgb(0 0 0 / .45);
   }
 }
 
@@ -43,9 +54,12 @@
   --color-marigold: var(--marigold);
   --color-slate: var(--slate);
   --color-line: var(--line);
+  --color-pick: var(--pick);
+  --color-deep: var(--deep);
   --font-display: "Bricolage", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Instrument", ui-sans-serif, system-ui, sans-serif;
   --font-note: "Caveat", cursive;
+  --font-sign: "Pixelify Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Shape rule: controls are pills, surfaces are 20px, inputs are 12px. */
@@ -94,6 +108,15 @@
   .tear::before { left: -10px; }
   .tear::after { right: -10px; }
   .photo { filter: saturate(1.06) contrast(1.02); }
+  /* Trail sign boards: the art (--art) stretches to the board; lettering is cut into the wood. The art is saved
+     4 times larger than drawn, so normal smoothing when it is shrunk keeps every pixel crisp and even. */
+  .board { display: flex; align-items: center; justify-content: center; background: var(--art) 0 0 / 100% 100% no-repeat; filter: drop-shadow(0 5px 0 var(--sign-shadow)); color: #2a1406; font-family: var(--font-sign); font-weight: 700; line-height: 1; text-shadow: 0 2px 0 rgb(255 226 186 / .42), 0 -1px 0 rgb(0 0 0 / .3); transition: translate .2s cubic-bezier(.34, 1.56, .64, 1), filter .2s; }
+  .plank:active, .plank[data-chosen] { translate: 0 2px; filter: brightness(.94) drop-shadow(0 3px 0 var(--sign-shadow)); }
+  @media (hover: hover) { .plank:hover { translate: 0 -2px; filter: brightness(1.05) drop-shadow(0 7px 0 var(--sign-shadow)); } }
+  /* Rope is a 4 by 8 art-pixel tile at 2px per art pixel, like the boards. */
+  .rope { background: url("/images/pixel/rope.png") 0 0 / 8px 16px repeat-y; }
+  .hole { background: #1f1209; box-shadow: inset -2px -2px 0 #4a2f1a, inset 2px 2px 0 #120a04; }
+  .eyelet { border: 3px solid #6b6f76; box-shadow: inset 1px 1px 0 #9a9ea6, 0 3px 0 var(--sign-shadow); }
 }
 
 .skeleton { background: linear-gradient(100deg, var(--line) 30%, var(--paper) 50%, var(--line) 70%); background-size: 300% 100%; animation: shimmer 1.4s linear infinite; border-radius: 20px; }
@@ -155,4 +178,3 @@ html[data-motion="off"]::view-transition-group(*), html[data-motion="off"]::view
     .input { min-height: 44px; padding: 0.55rem 0.75rem; }
   }
 }
-

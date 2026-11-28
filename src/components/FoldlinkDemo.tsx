@@ -28,10 +28,10 @@ export function FoldlinkDemo({ destination, name, tour }: { destination: PricedD
             </div>
           </fieldset>
           <label className="field">Travellers: {people}
-            <input type="range" min={1} max={8} value={people} onChange={(e) => setPeople(Number(e.target.value))} className="h-11 w-full max-w-sm accent-[var(--blue)]" />
+            <input type="range" min={1} max={8} value={people} onChange={(e) => setPeople(Number(e.target.value))} className="h-11 w-full max-w-sm accent-[var(--pick)]" />
           </label>
           <label className="flex min-h-11 items-center gap-3 font-semibold">
-            <input type="checkbox" checked={food} onChange={(e) => setFood(e.target.checked)} className="size-5 accent-[var(--blue)]" />
+            <input type="checkbox" checked={food} onChange={(e) => setFood(e.target.checked)} className="size-5 accent-[var(--pick)]" />
             {ACTIVITIES.food!.label}
           </label>
           <div className="flex flex-wrap gap-3">

@@ -6,6 +6,7 @@ import { api } from "@/lib/api";
 import { rupees } from "@/lib/format";
 import { ACTIVITIES, quoteTrip, STAY_TIERS } from "@/lib/pricing";
 import { TRAVELLER_TYPES } from "@/lib/site";
+import { play } from "@/lib/sound";
 import type { Destination, StayTier, TravellerType, TripView } from "@/lib/types";
 import { PriceBreakdown } from "./PriceBreakdown";
 import { Sheet } from "./Sheet";
@@ -73,6 +74,7 @@ export function PlanForm({ destinations, initialSlug }: { destinations: Destinat
         travellers: draft.names.map((n, i) => n.trim() || `Traveller ${i + 1}`), options,
       });
       try { localStorage.removeItem(KEY); } catch { /* ignore */ }
+      play("success");
       router.push(`/trip/${trip.id}`);
     } catch (err) {
       setError((err as Error).message);
@@ -149,7 +151,7 @@ export function PlanForm({ destinations, initialSlug }: { destinations: Destinat
             <fieldset className="grid gap-2"><legend className="mb-2 font-semibold">Stay</legend>
               {(Object.keys(STAY_TIERS) as StayTier[]).map((t) => (
                 <label key={t} className="flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border-[1.5px] border-line px-4 py-2 has-checked:border-marigold has-checked:bg-marigold/15">
-                  <input type="radio" name="stay" checked={draft.stay === t} onChange={() => set({ stay: t })} className="size-5 accent-[var(--blue)]" />
+                  <input type="radio" name="stay" checked={draft.stay === t} onChange={() => set({ stay: t })} className="size-5 accent-[var(--pick)]" />
                   <span><strong>{STAY_TIERS[t].label}</strong><span className="block text-sm text-slate">{STAY_TIERS[t].note}</span></span>
                 </label>
               ))}

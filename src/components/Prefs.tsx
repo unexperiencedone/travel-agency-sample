@@ -2,17 +2,19 @@
 import { MotionConfig, useReducedMotion } from "motion/react";
 import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 
-interface Prefs { pipHidden: boolean; motionOff: boolean }
-const Ctx = createContext<Prefs & { set: (p: Partial<Prefs>) => void }>({ pipHidden: false, motionOff: false, set: () => {} });
+/** Sound effects and music are on unless turned off; they start with the first tap or key press. */
+interface Prefs { pipHidden: boolean; motionOff: boolean; soundOff: boolean; musicOff: boolean }
+const START: Prefs = { pipHidden: false, motionOff: false, soundOff: false, musicOff: false };
+const Ctx = createContext<Prefs & { set: (p: Partial<Prefs>) => void }>({ ...START, set: () => {} });
 const KEY = "foldaway:prefs";
 
 export function PrefsProvider({ children }: { children: ReactNode }) {
-  const [prefs, setPrefs] = useState<Prefs>({ pipHidden: false, motionOff: false });
+  const [prefs, setPrefs] = useState<Prefs>(START);
 
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(KEY) ?? "null");
-      if (saved) setPrefs({ pipHidden: !!saved.pipHidden, motionOff: !!saved.motionOff });
+      if (saved) setPrefs({ pipHidden: !!saved.pipHidden, motionOff: !!saved.motionOff, soundOff: !!saved.soundOff, musicOff: !!saved.musicOff });
     } catch { /* storage blocked: keep defaults */ }
   }, []);
   useEffect(() => {

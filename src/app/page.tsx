@@ -10,6 +10,7 @@ import { MoodPicker } from "@/components/MoodPicker";
 import { PaperHero } from "@/components/PaperHero";
 import { Reveal } from "@/components/Reveal";
 import { Tour } from "@/components/Tour";
+import { TrailSign } from "@/components/TrailSign";
 import { FAQ, PLANS } from "@/data/content";
 import { themePhoto, TRAVELLER_TYPES } from "@/lib/site";
 import { services } from "@/server/services";
@@ -59,23 +60,29 @@ export default async function Home() {
         </div>
       </section>
 
-      <section data-tour="Who is coming? Pick one and I will narrow it down." className="section" aria-labelledby="who-title">
-        <div className="wrap grid gap-6">
-          <h2 id="who-title">Who is coming along?</h2>
-          <ul className="rail md:!mx-0 md:grid md:grid-cols-5 md:!px-0">
-            {TRAVELLER_TYPES.map((t, i) => (
-              <li key={t.id} className="w-44 md:w-auto">
-                <Reveal delay={i * 0.06}>
-                  <Link href={`/explore?who=${t.id}`} className="group grid gap-2">
-                    <span className={`relative block aspect-[3/4] overflow-hidden rounded-t-full rounded-b-[20px] bg-line`}>
-                      <Image src={themePhoto(t.id)} alt="" fill sizes="(min-width: 768px) 20vw, 11rem" className="photo object-cover transition-transform duration-700 group-hover:scale-105" />
-                    </span>
-                    <span className="text-center font-display text-xl font-bold">{t.label}</span>
-                  </Link>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
+      <section data-tour="Who is coming? Pick one and I will narrow it down." className="section max-md:!pt-6" aria-label="Who is coming along?">
+        <div className="wrap max-md:relative max-md:z-[25]">
+          {/* Phones get the hanging sign. Wider screens have room for all five photo cards in a row. */}
+          <div className="md:hidden">
+            <TrailSign />
+          </div>
+          <div className="hidden gap-6 md:grid">
+            <h2>Who is coming along?</h2>
+            <ul className="grid grid-cols-5 gap-4">
+              {TRAVELLER_TYPES.map((t, i) => (
+                <li key={t.id}>
+                  <Reveal delay={i * 0.06}>
+                    <Link href={`/explore?who=${t.id}`} className="group grid gap-2">
+                      <span className="relative block aspect-[3/4] overflow-hidden rounded-t-full rounded-b-[20px] bg-line">
+                        <Image src={themePhoto(t.id)} alt="" fill sizes="20vw" className="photo object-cover transition-transform duration-700 group-hover:scale-105" />
+                      </span>
+                      <span className="text-center font-display text-xl font-bold">{t.label}</span>
+                    </Link>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 

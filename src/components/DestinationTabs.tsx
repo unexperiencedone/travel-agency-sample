@@ -46,7 +46,7 @@ export function DestinationTabs({ destinations, tour }: { destinations: Destinat
           <div className="grid grid-cols-[7.25rem_minmax(0,1fr)] items-stretch sm:grid-cols-[13rem_minmax(0,1fr)] lg:grid-cols-[17rem_minmax(0,1fr)]">
             {/* The cabinet sits above the tray, so the tray appears to come out from inside it. */}
             <div role="tablist" aria-orientation="vertical" aria-label="Popular places" onKeyDown={keys}
-              className="relative z-10 grid auto-rows-fr gap-1.5 rounded-[20px] bg-[#10213f] p-1.5 shadow-[6px_0_18px_-8px_rgb(16_33_63/0.55)] sm:gap-2 sm:p-2">
+              className="relative z-10 grid auto-rows-fr gap-1.5 rounded-[20px] bg-deep p-1.5 shadow-[6px_0_18px_-8px_rgb(16_33_63/0.55)] sm:gap-2 sm:p-2">
               {shown.map((d, i) => {
                 const on = i === index;
                 return (

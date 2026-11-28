@@ -7,6 +7,7 @@ import { NAV, SITE, whatsappLink } from "@/lib/site";
 import { Pip, type PipForm } from "./Pip";
 import { usePrefs } from "./Prefs";
 import { Sheet } from "./Sheet";
+import { SoundToggle } from "./Sounds";
 
 export function Header() {
   const path = usePathname();
@@ -20,12 +21,13 @@ export function Header() {
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} aria-current={path === n.href ? "page" : undefined}
-              className="rounded-full px-4 py-2.5 font-medium hover:bg-paper aria-[current=page]:bg-paper aria-[current=page]:text-blue">
+              className="rounded-full px-4 py-2.5 font-medium hover:bg-paper aria-[current=page]:bg-paper aria-[current=page]:text-blue dark:aria-[current=page]:text-pick">
               {n.label}
             </Link>
           ))}
         </nav>
         <div className="flex items-center gap-2">
+          <SoundToggle />
           <button type="button" onClick={() => setHelp(true)} className="chip hidden lg:inline-flex">Ask Pip</button>
           <Link href="/plan" className="btn btn-primary sm:!min-h-11">Plan my trip</Link>
         </div>
@@ -41,7 +43,7 @@ export function Dock() {
   const { pipHidden } = usePrefs();
   const item = (href: string, label: string, Icon: typeof Compass) => (
     <Link href={href} aria-current={path === href ? "page" : undefined}
-      className="grid min-h-14 content-center justify-items-center gap-0.5 text-xs font-semibold text-slate aria-[current=page]:text-blue">
+      className="grid min-h-14 content-center justify-items-center gap-0.5 text-xs font-semibold text-slate aria-[current=page]:text-blue dark:aria-[current=page]:text-pick">
       <Icon size={22} weight={path === href ? "fill" : "regular"} />
       {label}
     </Link>
@@ -73,7 +75,7 @@ const SHORTCUTS: { href: string; label: string; form: PipForm }[] = [
 ];
 
 function HelpSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const { pipHidden, motionOff, set } = usePrefs();
+  const { pipHidden, motionOff, soundOff, musicOff, set } = usePrefs();
   const chat = whatsappLink("Hi, I need help planning a trip.");
   return (
     <Sheet open={open} onClose={onClose} title="Where to next?">
@@ -96,10 +98,16 @@ function HelpSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
       <fieldset className="grid gap-1 border-t border-line pt-3">
         <legend className="sr-only">Display settings</legend>
         <label className="flex min-h-11 items-center justify-between">Show Pip
-          <input type="checkbox" className="size-5 accent-[var(--blue)]" checked={!pipHidden} onChange={(e) => set({ pipHidden: !e.target.checked })} />
+          <input type="checkbox" className="size-5 accent-[var(--pick)]" checked={!pipHidden} onChange={(e) => set({ pipHidden: !e.target.checked })} />
         </label>
         <label className="flex min-h-11 items-center justify-between">Animations
-          <input type="checkbox" className="size-5 accent-[var(--blue)]" checked={!motionOff} onChange={(e) => set({ motionOff: !e.target.checked })} />
+          <input type="checkbox" className="size-5 accent-[var(--pick)]" checked={!motionOff} onChange={(e) => set({ motionOff: !e.target.checked })} />
+        </label>
+        <label className="flex min-h-11 items-center justify-between">Sound effects and chimes
+          <input type="checkbox" className="size-5 accent-[var(--pick)]" checked={!soundOff} onChange={(e) => set({ soundOff: !e.target.checked })} />
+        </label>
+        <label className="flex min-h-11 items-center justify-between">Music
+          <input type="checkbox" className="size-5 accent-[var(--pick)]" checked={!musicOff} onChange={(e) => set({ musicOff: !e.target.checked })} />
         </label>
       </fieldset>
     </Sheet>

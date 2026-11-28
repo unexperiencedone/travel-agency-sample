@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { api } from "@/lib/api";
+import { play } from "@/lib/sound";
 import type { LeadTopic } from "@/lib/types";
 import { PipNote } from "./Pip";
 
@@ -19,6 +20,7 @@ export function LeadForm({ topic, prompt, cta = "Send request", context = "" }: 
         consent: f.get("consent") === "on",
       });
       setState({ reference: res.reference });
+      play("success");
     } catch (err) {
       setState({ error: (err as Error).message });
     }
@@ -39,7 +41,7 @@ export function LeadForm({ topic, prompt, cta = "Send request", context = "" }: 
       </div>
       <label className="field">{prompt}<textarea name="message" rows={3} maxLength={800} className="input" /></label>
       <label className="flex items-start gap-3 text-sm">
-        <input name="consent" type="checkbox" required className="mt-0.5 size-5 shrink-0 accent-[var(--blue)]" />
+        <input name="consent" type="checkbox" required className="mt-0.5 size-5 shrink-0 accent-[var(--pick)]" />
         <span>I agree to be contacted about this request. See the <Link href="/policies/privacy" className="text-blue underline">privacy notice</Link>.</span>
       </label>
       {state.error && <p role="alert" className="font-semibold text-[#b42318] dark:text-[#ff9d90]">{state.error}</p>}

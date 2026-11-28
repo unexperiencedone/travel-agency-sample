@@ -1,12 +1,13 @@
 "use client";
 import { Check, ShareNetwork } from "@phosphor-icons/react/dist/ssr";
 import { AnimatePresence, motion } from "motion/react";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { api } from "@/lib/api";
 import { documentChecklist } from "@/lib/documents";
 import { rupees } from "@/lib/format";
 import { ACTIVITIES, STAY_TIERS } from "@/lib/pricing";
 import { whatsappLink } from "@/lib/site";
+import { play } from "@/lib/sound";
 import type { Destination, Payment, StayTier, TripOptions, TripView } from "@/lib/types";
 import { Pip, PipNote } from "./Pip";
 import { PriceBreakdown } from "./PriceBreakdown";
@@ -21,6 +22,8 @@ export function TripClient({ initial, destination }: { initial: TripView; destin
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<{ text: string; error?: boolean; delta?: number } | null>(null);
   const base = `/trips/${trip.id}`;
+  // A chime for each good outcome: plan saved, payment recorded, link copied.
+  useEffect(() => { if (notice && !notice.error) play("chime"); }, [notice]);
   const name = (id: string) => trip.travellers.find((t) => t.id === id)?.name ?? "Traveller";
 
   async function run(fn: () => Promise<void>) {

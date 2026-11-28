@@ -166,3 +166,10 @@ Page changes use the browser View Transitions feature: the new page slides in fr
 The home page "Start with a mood" cards have a button on each side instead of a scrollbar; swiping still works.
 
 On phones the opening sheet shows three places for the chosen mood (two or one on very short screens). Swipe or press the round button for others.
+
+"Who is coming along?" on phones (below 768px) is an old pixel-art trail sign: clean weathered boards with grain, knots and cracks, rope threaded through each board. The art is drawn at 2px per art pixel on a phone and saved 4 times larger, so it stays crisp at any width (assets/pixel/generate.py). Lettering is Pixelify Sans, cut into the wood. Wider screens keep the five arch photo cards.
+
+Night mode uses neutral greys with no blue or purple cast (page #141414, panels #1f1f1f and #2a2a2a). Links and focus rings use a light grey accent; checkboxes, sliders, the current page in the menus and the main buttons use marigold.
+
+Sound: chimes, effects and music are synthesised in the browser (src/lib/sound.ts), so there are no audio files. It is on by default and starts with the first tap or key press (browsers allow audio no sooner). The speaker button in the header mutes it all; the help sheet has separate switches for effects and music. Sign boards knock on their own notes, main buttons chime, moving to another page makes a paper swish, other buttons tap, Pip's plane whooshes at each tour stop, and saved plans and sent requests ring a short arpeggio. The music is a slow, quiet loop of four chords (D, B minor, G, A) with a soft pad and bells from the D major pentatonic scale, kept well below the sound effects. Audio pauses when the tab is hidden.
+

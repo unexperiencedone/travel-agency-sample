@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring, use
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { ANCHOR, NOSE_ANGLE, planeSize } from "@/lib/paper";
 import { buildRoute, lengthAt } from "@/lib/route";
+import { play } from "@/lib/sound";
 import { useNoseFlip } from "./Flight";
 import { Pip } from "./Pip";
 import { usePrefs, useStill } from "./Prefs";
@@ -145,6 +146,8 @@ function Flight({ geo, onLand }: { geo: Geometry; onLand: (landed: boolean) => v
   }, [geo, sync, length, onLand]);
   useMotionValueEvent(scrollY, "change", sync);
 
+  // A whoosh each time the plane sets off for the next section.
+  useEffect(() => { if (stop >= 0) play("whoosh"); }, [stop]);
   const say = geo.stops[stop]?.say;
   // Each note leaves after a few seconds so it does not sit over buttons.
   const [read, setRead] = useState("");
@@ -158,6 +161,7 @@ function Flight({ geo, onLand }: { geo: Geometry; onLand: (landed: boolean) => v
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 overflow-hidden">
         <svg width={geo.width} height={geo.height} style={{ visibility: flying ? "visible" : "hidden" }}>
           <defs><clipPath id="trail"><motion.rect x={0} y={0} width={geo.width} height={trail} /></clipPath></defs>
+          <path d={geo.d} fill="none" stroke="#000" strokeOpacity={0.16} strokeWidth={3.5} strokeDasharray="5 9" strokeLinecap="round" transform="translate(1 4)" clipPath="url(#trail)" />
           <path ref={path} d={geo.d} fill="none" stroke="#e5a400" strokeOpacity={0.9} strokeWidth={2.5} strokeDasharray="5 9" strokeLinecap="round" clipPath="url(#trail)" />
         </svg>
         <motion.div data-route-plane className="absolute left-0 top-0 drop-shadow-lg" style={{ x, y, rotate, width: geo.size, height: geo.size, visibility: flying ? "visible" : "hidden" }}>
@@ -167,7 +171,7 @@ function Flight({ geo, onLand }: { geo: Geometry; onLand: (landed: boolean) => v
       <AnimatePresence>
         {say && !quiet && read !== say && (
           <motion.aside aria-label="Pip's tour" key="bubble" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 16 }}
-            className="fixed inset-x-3 bottom-[calc(5.4rem+env(safe-area-inset-bottom))] z-30 mx-auto flex max-w-md items-center gap-3 rounded-[20px] bg-[#10213f] py-2 pl-4 pr-2 text-white shadow-xl ring-1 ring-white/15 lg:inset-x-auto lg:bottom-6 lg:right-6 lg:max-w-sm">
+            className="fixed inset-x-3 bottom-[calc(5.4rem+env(safe-area-inset-bottom))] z-30 mx-auto flex max-w-md items-center gap-3 rounded-[20px] bg-deep py-2 pl-4 pr-2 text-white shadow-xl ring-1 ring-white/15 lg:inset-x-auto lg:bottom-6 lg:right-6 lg:max-w-sm">
             <motion.p key={say} initial={{ opacity: 0, rotateX: -60 }} animate={{ opacity: 1, rotateX: 0 }} className="flex-1 font-note text-xl leading-snug">{say}</motion.p>
             <button type="button" onClick={() => setQuiet(true)} aria-label="Close Pip's tour notes" className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-white/15"><X size={20} /></button>
           </motion.aside>
