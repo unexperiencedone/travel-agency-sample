@@ -162,3 +162,5 @@ Phones (below 640px) use a smaller type scale. Buttons are 40px and chips 36px t
 
 Page changes use the browser View Transitions feature: the new page slides in from the right or left according to tab order, while the header and bottom bar stay still. Browsers without the feature, and readers with animations off, get an instant change.
 
+
+The home page "Start with a mood" cards have a button on each side instead of a scrollbar; swiping still works.
