@@ -1,4 +1,4 @@
-import { Airplane, Bank, ShieldCheck, Stamp, UsersThree, VideoCamera } from "@phosphor-icons/react/dist/ssr";
+import { Airplane, Bank, ShieldCheck, Stamp, UsersThree, Plus, VideoCamera } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import Link from "next/link";
 import { fromPrice } from "@/components/DestinationCard";
@@ -79,7 +79,9 @@ export default async function Home() {
           <h2 id="faq-title">Questions travellers ask</h2>
           {FAQ.map((f) => (
             <details key={f.q} className="surface group px-5 py-1">
-              <summary className="flex min-h-14 cursor-pointer items-center font-semibold">{f.q}</summary>
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">{f.q}
+                <Plus size={18} weight="bold" aria-hidden="true" className="shrink-0 text-slate transition-transform duration-300 group-open:rotate-45" />
+              </summary>
               <p className="pb-4 text-slate">{f.a}</p>
             </details>
           ))}

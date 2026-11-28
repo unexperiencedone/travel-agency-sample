@@ -18,15 +18,16 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
       aria-labelledby={id}
       onClose={onClose}
       onClick={(e) => e.target === e.currentTarget && onClose()}
-      className="m-0 mt-auto max-h-[85dvh] w-full max-w-full overflow-y-auto rounded-t-[20px] bg-paper p-0 text-ink backdrop:bg-black/50 md:m-auto md:max-w-lg md:rounded-[20px]"
+      className="sheet m-0 mt-auto max-h-[85dvh] w-full max-w-full overflow-y-auto rounded-t-[20px] bg-paper p-0 text-ink md:m-auto md:max-w-lg md:rounded-[20px]"
     >
-      {open && <div className="grid gap-4 p-5 pb-8">
+      {/* Stays in place while closed, so the sheet slides away with its contents rather than empty. */}
+      <div className="grid gap-4 p-5 pb-8">
         <div className="flex items-center justify-between gap-4">
           <h2 id={id} className="!text-2xl">{title}</h2>
           <button type="button" onClick={onClose} aria-label="Close" className="chip !px-2.5"><X size={20} /></button>
         </div>
         {children}
-      </div>}
+      </div>
     </dialog>
   );
 }
