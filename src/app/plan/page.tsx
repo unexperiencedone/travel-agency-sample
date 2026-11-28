@@ -11,7 +11,7 @@ export default async function Plan({ searchParams }: PageProps<"/plan">) {
   const slug = typeof destination === "string" ? destination : undefined;
   return (
     <div className="wrap pb-40 lg:pb-16">
-      <PageHead title="Plan my trip">Three short steps. Your progress is saved on this device.</PageHead>
+      <PageHead title="Plan my trip">Choose a place, then three short steps. Your progress is saved on this device.</PageHead>
       <PlanForm key={slug ?? ""} destinations={destinations} initialSlug={slug} />
     </div>
   );

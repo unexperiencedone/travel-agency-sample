@@ -27,6 +27,11 @@ export function Header() {
         <CaretLeft size={14} weight="bold" aria-hidden="true" />
         <Pip className="size-5" /> Home
       </Link>
+      {path !== "/plan" && (
+        // From a trip page it carries the place, so the plan starts with it chosen.
+        <Link href={path.startsWith("/destinations/") ? `/plan?destination=${path.split("/")[2]}` : "/plan"} style={{ viewTransitionName: "site-plan" }}
+          className="btn btn-primary fixed right-3 top-[max(0.75rem,env(safe-area-inset-top))] z-30 !h-9 !min-h-9 !px-3.5 !text-sm lg:hidden">Plan my trip</Link>
+      )}
     </>}
     <header style={{ viewTransitionName: "site-header" }} className={`sticky top-0 z-30 border-b border-line bg-sky/90 backdrop-blur ${home ? "" : "max-lg:hidden"}`}>
       <div className="wrap flex h-16 items-center justify-between gap-4">
