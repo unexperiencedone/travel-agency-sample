@@ -95,7 +95,8 @@
   .surface { background: var(--paper); border-radius: 20px; box-shadow: 0 1px 0 var(--line), 0 18px 40px -28px rgb(16 33 63 / .35); }
   .field { display: grid; gap: .4rem; font-weight: 550; }
   .input { width: 100%; min-height: 48px; border-radius: 12px; background: var(--paper); color: var(--ink); padding: .7rem .9rem; font-size: 1rem; font-weight: 400; border: 1.5px solid var(--line); }
-  .input:focus { border-color: var(--blue); }
+  /* Fields show focus with their own border only (thickened to 3px), not the border plus the page-wide outline. */
+  .input:focus { border-color: var(--blue); box-shadow: 0 0 0 1.5px var(--blue); outline: none; }
   .rail { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1rem; padding: .25rem 1rem 1rem; margin-inline: -1rem; scrollbar-width: thin; }
   .rail > * { scroll-snap-align: start; flex: 0 0 auto; }
   @media (min-width: 768px) { .rail { margin-inline: -2rem; padding-inline: 2rem; scroll-padding-inline: 2rem; } }
