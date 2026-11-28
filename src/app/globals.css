@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@font-face { font-family: "Bricolage"; src: url("/fonts/bricolage-grotesque-latin-wght.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2122, U+2191, U+2193, U+2212; }
+@font-face { font-family: "Bricolage"; src: url("/fonts/bricolage-grotesque-latin-ext-wght.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1EFF, U+20A0-20C0; }
+@font-face { font-family: "Instrument"; src: url("/fonts/instrument-sans-latin-wght.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2122, U+2191, U+2193, U+2212; }
+@font-face { font-family: "Instrument"; src: url("/fonts/instrument-sans-latin-ext-wght.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1EFF, U+20A0-20C0; }
+@font-face { font-family: "Caveat"; src: url("/fonts/caveat-latin-wght.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  color-scheme: light dark;
+  --ink: #10213f;
+  --sky: #f6f8fc;
+  --paper: #ffffff;
+  --blue: #2447e8;
+  --on-blue: #ffffff;
+  --sunset: #ff7a4d;
+  --palm: #0b7a61;
+  --marigold: #ffd25a;
+  --slate: #52607a;
+  --line: #d9e0ee;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #eaf0fc;
+    --sky: #0b1427;
+    --paper: #131f38;
+    --blue: #8da2ff;
+    --on-blue: #0b1427;
+    --palm: #5fd3b4;
+    --slate: #a9b6d0;
+    --line: #27375a;
+  }
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-sky: var(--sky);
+  --color-paper: var(--paper);
+  --color-blue: var(--blue);
+  --color-on-blue: var(--on-blue);
+  --color-sunset: var(--sunset);
+  --color-palm: var(--palm);
+  --color-marigold: var(--marigold);
+  --color-slate: var(--slate);
+  --color-line: var(--line);
+  --font-display: "Bricolage", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument", ui-sans-serif, system-ui, sans-serif;
+  --font-note: "Caveat", cursive;
+}
+
+/* Shape rule: controls are pills, surfaces are 20px, inputs are 12px. */
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { background: var(--sky); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.025em; text-wrap: balance; }
+  h1 { font-weight: 750; line-height: 1.02; }
+  h2 { font-weight: 700; font-size: clamp(1.45rem, 4.5vw, 3rem); line-height: 1.12; }
+  h3 { font-weight: 650; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  button, [role="button"] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: 1rem; }
+  @media (min-width: 768px) { .wrap { padding-inline: 2rem; } }
+  .section { padding-block: 4rem; }
+  @media (min-width: 768px) { .section { padding-block: 6rem; } }
+  .btn { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: .5rem; border-radius: 999px; padding: .65rem 1.4rem; font-weight: 600; white-space: nowrap; transition: transform .2s, background-color .2s, opacity .2s; }
+  .btn:active { transform: scale(.97); }
+  .btn:disabled { opacity: .55; }
+  .btn-primary { background: var(--marigold); color: #10213f; box-shadow: 0 3px 0 #c8920a, inset 0 0 0 1px rgb(16 33 63 / .12); }
+  .btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 5px 0 #c8920a, inset 0 0 0 1px rgb(16 33 63 / .12); }
+  .btn-primary:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #c8920a; }
+  .btn-quiet { background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+  .btn-quiet:hover:not(:disabled) { box-shadow: inset 0 0 0 2px var(--marigold); }
+  .chip { display: inline-flex; min-height: 44px; flex-shrink: 0; align-items: center; gap: .4rem; border-radius: 999px; padding: .4rem 1rem; font-weight: 550; background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--line); transition: background-color .2s, color .2s, transform .2s; }
+  .chip:active { transform: scale(.96); }
+  .chip[aria-pressed="true"], .chip[aria-selected="true"], .chip:has(input:checked) { background: var(--marigold); color: #10213f; box-shadow: 0 2px 0 #c8920a; }
+  .chip:has(input:focus-visible) { outline: 3px solid var(--blue); outline-offset: 3px; }
+  .surface { background: var(--paper); border-radius: 20px; box-shadow: 0 1px 0 var(--line), 0 18px 40px -28px rgb(16 33 63 / .35); }
+  .field { display: grid; gap: .4rem; font-weight: 550; }
+  .input { width: 100%; min-height: 48px; border-radius: 12px; background: var(--paper); color: var(--ink); padding: .7rem .9rem; font-size: 1rem; font-weight: 400; border: 1.5px solid var(--line); }
+  .input:focus { border-color: var(--blue); }
+  .rail { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1rem; padding: .25rem 1rem 1rem; margin-inline: -1rem; scrollbar-width: thin; }
+  .rail > * { scroll-snap-align: start; flex: 0 0 auto; }
+  @media (min-width: 768px) { .rail { margin-inline: -2rem; padding-inline: 2rem; scroll-padding-inline: 2rem; } }
+  .no-bar { scrollbar-width: none; }
+  /* The sheet is paper in both themes, so everything printed on it uses the light palette. */
+  .on-paper { --ink: #10213f; --sky: #f6f8fc; --paper: #fff; --slate: #46536c; --line: #ddd5c2; --blue: #2447e8; color: var(--ink); }
+  /* Boarding-pass perforation between a surface's two halves. */
+  .tear { position: relative; border-top: 2px dashed var(--line); }
+  .tear::before, .tear::after { content: ""; position: absolute; top: -11px; width: 20px; height: 20px; border-radius: 50%; background: var(--sky); }
+  .tear::before { left: -10px; }
+  .tear::after { right: -10px; }
+  .photo { filter: saturate(1.06) contrast(1.02); }
+}
+
+.skeleton { background: linear-gradient(100deg, var(--line) 30%, var(--paper) 50%, var(--line) 70%); background-size: 300% 100%; animation: shimmer 1.4s linear infinite; border-radius: 20px; }
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* Tour reveals. Applied only once the tour script runs, so content is never hidden without it. */
+[data-touring] [data-tour] > * { transition: opacity .7s ease, translate .8s cubic-bezier(.16, 1, .3, 1); }
+[data-touring] [data-tour]:not([data-revealed]):not(:focus-within) > * { opacity: 0; translate: 56px 0; }
+[data-touring] [data-tour][data-from="left"]:not([data-revealed]):not(:focus-within) > * { translate: -56px 0; }
+[data-touring] [data-landing-card] { transform-origin: top; transition: transform .9s cubic-bezier(.16, 1, .3, 1), opacity .5s; }
+[data-touring]:not([data-landed]) [data-landing-card]:not(:focus-within) { transform: perspective(900px) rotateX(-82deg); opacity: 0; }
+
+/* Page changes: the old page slips away and the new one swings in like a turned sheet. */
+::view-transition { pointer-events: none; }
+::view-transition-old(.page) { animation: page-out 220ms cubic-bezier(.4, 0, 1, 1) both; --from: -72px; --tilt: -1.5deg; }
+::view-transition-new(.page) { animation: page-in 460ms cubic-bezier(.16, 1, .3, 1) 110ms both; --from: 96px; --tilt: 1.8deg; }
+/* Moving to a tab further left mirrors both halves. */
+html[data-slide="nav-back"]::view-transition-old(.page) { --from: 72px; --tilt: 1.5deg; }
+html[data-slide="nav-back"]::view-transition-new(.page) { --from: -96px; --tilt: -1.8deg; }
+@keyframes page-out { to { opacity: 0; translate: var(--from) 0; scale: .97; } }
+@keyframes page-in { from { opacity: 0; translate: var(--from) 12px; rotate: var(--tilt); } }
+/* The header and bottom bar stay put while the page moves beneath them. */
+::view-transition-group(site-header), ::view-transition-group(site-dock) { animation: none; z-index: 100; }
+::view-transition-old(site-header), ::view-transition-old(site-dock) { display: none; }
+::view-transition-new(site-header), ::view-transition-new(site-dock) { animation: none; }
+
+::view-transition-group(.morph) { animation-duration: 420ms; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+html[data-motion="off"] { scroll-behavior: auto; }
+html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+html[data-motion="off"]::view-transition-group(*), html[data-motion="off"]::view-transition-old(*), html[data-motion="off"]::view-transition-new(*) { animation: none !important; }
+
+/* Phone type scale. Only text and control sizes change; spacing and tablet/desktop do not. */
+@media (max-width: 639px) {
+  :root {
+    --text-xs: 0.6875rem;
+    --text-sm: 0.78125rem;
+    --text-base: 0.875rem;
+    --text-lg: 0.9375rem;
+    --text-xl: 1.0625rem;
+    --text-2xl: 1.25rem;
+    --text-3xl: 1.45rem;
+    --text-4xl: 1.7rem;
+  }
+  @layer base {
+    body { font-size: 0.875rem; }
+  }
+  @layer components {
+    /* Controls look smaller; the invisible ::after keeps the finger target at 44px or more. */
+    .btn { position: relative; min-height: 40px; padding: 0.4rem 1rem; font-size: 0.8125rem; gap: 0.35rem; }
+    .chip { position: relative; min-height: 36px; padding: 0.25rem 0.8rem; font-size: 0.78125rem; }
+    .btn::after, .chip::after { content: ""; position: absolute; inset: -4px 0; }
+    /* Form fields stay at 16px so iPhones do not zoom in when they are tapped. */
+    .input { min-height: 44px; padding: 0.55rem 0.75rem; }
+  }
+}
+
