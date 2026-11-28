@@ -164,3 +164,5 @@ Page changes use the browser View Transitions feature: the new page slides in fr
 
 
 The home page "Start with a mood" cards have a button on each side instead of a scrollbar; swiping still works.
+
+On phones the opening sheet shows three places for the chosen mood (two or one on very short screens). Swipe or press the round button for others.
