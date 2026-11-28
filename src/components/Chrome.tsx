@@ -1,5 +1,5 @@
 "use client";
-import { Compass, FolderOpen, Question, Stamp } from "@phosphor-icons/react/dist/ssr";
+import { CaretLeft, Compass, FolderOpen, Question, Stamp } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -9,11 +9,26 @@ import { usePrefs } from "./Prefs";
 import { Sheet } from "./Sheet";
 import { SoundToggle } from "./Sounds";
 
+/**
+ * The full header shows on the home page and on wide screens. On phones and tablets every other page drops it for a
+ * small "Home" link in the top left corner: the bottom bar already holds the navigation, and the page gets the room.
+ */
 export function Header() {
   const path = usePathname();
   const [help, setHelp] = useState(false);
+  const home = path === "/";
   return (
-    <header style={{ viewTransitionName: "site-header" }} className="sticky top-0 z-30 border-b border-line bg-sky/90 backdrop-blur">
+    <>
+    {!home && <>
+      {/* Keeps the page's heading clear of the link. */}
+      <div aria-hidden="true" className="h-12 lg:hidden" />
+      <Link href="/" style={{ viewTransitionName: "site-home" }}
+        className="fixed left-3 top-[max(0.75rem,env(safe-area-inset-top))] z-30 flex h-9 items-center gap-1 rounded-full bg-paper/90 pl-2 pr-3 text-sm font-semibold shadow-[0_6px_16px_-8px_rgb(16_33_63/.45)] ring-1 ring-line backdrop-blur lg:hidden">
+        <CaretLeft size={14} weight="bold" aria-hidden="true" />
+        <Pip className="size-5" /> Home
+      </Link>
+    </>}
+    <header style={{ viewTransitionName: "site-header" }} className={`sticky top-0 z-30 border-b border-line bg-sky/90 backdrop-blur ${home ? "" : "max-lg:hidden"}`}>
       <div className="wrap flex h-16 items-center justify-between gap-4">
         <Link href="/" className="flex min-h-11 items-center gap-2 font-display text-xl font-extrabold">
           <Pip className="size-8" /> {SITE.name}
@@ -34,6 +49,7 @@ export function Header() {
       </div>
       <HelpSheet open={help} onClose={() => setHelp(false)} />
     </header>
+    </>
   );
 }
 

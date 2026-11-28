@@ -118,7 +118,7 @@ export function ExploreMap({ places, start, target }: { places: Place[]; start: 
   };
 
   return (
-    <div className="surface grid h-[calc(100dvh-23rem)] min-h-[400px] grid-rows-[minmax(0,1fr)_auto] overflow-hidden !rounded-[22px] md:h-[640px]">
+    <div className="surface grid h-[calc(100dvh-19.25rem)] min-h-[400px] grid-rows-[minmax(0,1fr)_auto] overflow-hidden !rounded-[22px] md:h-[640px]">
       <div ref={area} className="relative min-h-0 bg-sky">
         <div ref={pan} className={`no-bar absolute inset-0 ${view === "world" ? "overflow-x-auto" : "overflow-hidden"}`}>
           <div className="relative mx-auto" style={{ width: mapW, height: mapH, marginTop: Math.max(0, (size.h - mapH) / 2) }}>
