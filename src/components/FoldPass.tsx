@@ -24,9 +24,11 @@ export function FoldItem({ children }: { children: ReactNode }) {
  * photo grows into the full 16:10 picture (one image element throughout, never a second copy) and the details
  * leaf hinges down beneath it.
  */
-export function FoldPass({ slug, alt, title, sub, stub, open, onToggle, children }: {
+export function FoldPass({ slug, alt, title, sub, stub, open, onToggle, children, tucked = false }: {
   slug: string; alt: string; title: ReactNode; sub: ReactNode; stub: ReactNode;
   open: boolean; onToggle: () => void; children: ReactNode;
+  /** In a wallet the pass sits over the one above it, so its shadow falls upwards. */
+  tucked?: boolean;
 }) {
   const card = useRef<HTMLElement>(null);
   // Once it has opened, keep the whole pass on screen.
@@ -37,7 +39,7 @@ export function FoldPass({ slug, alt, title, sub, stub, open, onToggle, children
   }, [open]);
 
   return (
-    <motion.article ref={card} layout transition={PAPER} style={{ borderRadius: 18 }} className="relative overflow-hidden bg-paper shadow-[0_1px_0_var(--line),0_10px_24px_-18px_rgb(16_33_63/.5)] ring-1 ring-line">
+    <motion.article ref={card} layout transition={PAPER} style={{ borderRadius: 18 }} className={`relative overflow-hidden bg-paper ring-1 ring-line ${tucked ? "shadow-[0_-10px_20px_-14px_rgb(16_33_63/.5)]" : "shadow-[0_1px_0_var(--line),0_10px_24px_-18px_rgb(16_33_63/.5)]"}`}>
       <motion.button layout="position" transition={PAPER} type="button" aria-expanded={open} onClick={onToggle}
         className="relative z-[1] grid h-[76px] w-full grid-cols-[minmax(0,1fr)_auto] items-stretch text-left">
         <motion.span layout="position" transition={PAPER} className={`grid min-w-0 content-center pr-3 ${open ? "pl-4" : "pl-[37%]"}`}>

@@ -4,9 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
-import { DestinationCard, fromPrice } from "@/components/DestinationCard";
+import { fromPrice } from "@/components/DestinationCard";
+import { PassWallet } from "@/components/PlacePass";
 import { PickButton } from "@/components/Picker";
 import { rupees } from "@/lib/format";
+import { toPlace } from "@/lib/places";
 import { photo, TRAVELLER_TYPES } from "@/lib/site";
 import { services } from "@/server/services";
 
@@ -61,9 +63,12 @@ export default async function DestinationPage({ params }: PageProps<"/destinatio
         </div>
       </section>
       {similar.length > 0 && (
-        <section className="wrap grid gap-6">
-          <h2>Similar places</h2>
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{similar.map((s) => <li key={s.slug} className="grid"><DestinationCard d={s} morph={false} /></li>)}</ul>
+        <section className="wrap grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] md:gap-10" aria-labelledby="similar-title">
+          <div className="grid content-start gap-2 md:sticky md:top-24 md:self-start">
+            <h2 id="similar-title">Similar places</h2>
+            <p className="text-slate">{d.region === "india" ? "In India" : "Abroad"}, with the same feel. Tap a pass to unfold it.</p>
+          </div>
+          <PassWallet places={similar.map((s) => toPlace(s, fromPrice(s)))} />
         </section>
       )}
     </div>

@@ -1,7 +1,6 @@
 "use client";
-import { ArrowRight, CaretDown, X } from "@phosphor-icons/react/dist/ssr";
+import { CaretDown, X } from "@phosphor-icons/react/dist/ssr";
 import { AnimatePresence, motion } from "motion/react";
-import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { rupees } from "@/lib/format";
 import { toPlace, type Place } from "@/lib/places";
@@ -10,8 +9,8 @@ import { registerStage, setStageActive } from "@/lib/stage";
 import type { Destination } from "@/lib/types";
 import { fromPrice } from "./DestinationCard";
 import { ExploreMap } from "./ExploreMap";
-import { FoldItem, FoldList, FoldPass } from "./FoldPass";
-import { PickButton } from "./Picker";
+import { FoldItem, FoldList } from "./FoldPass";
+import { PlacePass } from "./PlacePass";
 import { PipNote } from "./Pip";
 
 /** What the URL can carry. Region only picks which map opens first; "who" arrives from the home page's photo cards. */
@@ -101,16 +100,7 @@ function Passes({ places, target }: { places: Place[]; target: { slug: string; n
     <FoldList className="max-w-2xl max-md:pr-7">
       {places.map((p) => (
         <FoldItem key={p.slug}>
-          <FoldPass slug={p.slug} alt={`${p.name}, ${p.area}`} open={open === p.slug} onToggle={() => setOpen(open === p.slug ? null : p.slug)}
-            title={p.name} sub={`${p.area} · ${p.nights}N / ${p.nights + 1}D`}
-            stub={<><strong className="text-sm tabular-nums">{rupees(p.price)}</strong><span className="text-[11px] text-slate">per person</span></>}>
-            <p className="text-sm text-slate">{p.blurb}</p>
-            <ul className="flex flex-wrap gap-1.5">{p.highlights.slice(0, 3).map((h) => <li key={h} className="rounded-full bg-sky px-2.5 py-1 text-xs">{h}</li>)}</ul>
-            <div className="flex flex-wrap items-center gap-2">
-              <Link href={`/destinations/${p.slug}`} className="btn btn-primary !min-h-11 flex-1">View the trip <ArrowRight size={18} weight="bold" /></Link>
-              <PickButton place={p} long className="!min-h-11" />
-            </div>
-          </FoldPass>
+          <PlacePass p={p} open={open === p.slug} onToggle={() => setOpen(open === p.slug ? null : p.slug)} />
         </FoldItem>
       ))}
     </FoldList>
