@@ -1,6 +1,7 @@
 "use client";
-import { Check, MagnifyingGlass, Minus, Plus } from "@phosphor-icons/react/dist/ssr";
+import { Check, Compass, MagnifyingGlass, Minus, Plus } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { api } from "@/lib/api";
@@ -250,7 +251,11 @@ function Chooser({ destinations, chosen, onChoose }: { destinations: Destination
 
   return (
     <div className="grid gap-3">
-      <label className="field" htmlFor="place-search">Where do you want to go?</label>
+      {/* For anyone without a place in mind yet: browse the map, pick a few, then come back. */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <label className="field" htmlFor="place-search">Where do you want to go?</label>
+        <Link href="/explore" className="chip !min-h-9 !text-sm"><Compass size={16} weight="bold" aria-hidden="true" /> Not sure? Explore</Link>
+      </div>
       <span className="relative -mt-1">
         <MagnifyingGlass size={18} weight="bold" aria-hidden="true" className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate" />
         <input id="place-search" type="search" className="input !pl-10" value={q} onChange={(e) => setQ(e.target.value)}
