@@ -71,6 +71,7 @@ What made it work:
 | Rule | Detail | Why |
 |---|---|---|
 | Bottom dock | Explore, Foldlink, Ask Pip (raised centre), Visa, Services | Primary navigation in the thumb zone |
+| Header only on home | Other pages show a small "Home" link in the top left corner | The dock already navigates; a full header on every page cost 64px of every screen |
 | Pip on phones | A help button in the dock rather than a free-flying guide | A plane crossing small screens covers content |
 | Tour notes | Dismissible, close themselves after five seconds | On narrow screens the note can pass over content, so it must never linger |
 | One screen per job | The Explore map and its strip fit between the header and the dock (`100dvh − 23rem`, at least 400px) | Measured: the strip previously sat under the dock |
