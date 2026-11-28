@@ -20,7 +20,7 @@ export function Header() {
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} aria-current={path === n.href ? "page" : undefined}
+            <Link key={n.href} href={n.href} aria-current={here(path, n.href) ? "page" : undefined}
               className="rounded-full px-4 py-2.5 font-medium hover:bg-paper aria-[current=page]:bg-paper aria-[current=page]:text-blue dark:aria-[current=page]:text-pick">
               {n.label}
             </Link>
@@ -37,14 +37,17 @@ export function Header() {
   );
 }
 
+/** A trip page belongs to the Foldlink tab. */
+const here = (path: string, href: string) => path === href || (href === "/foldlink" && path.startsWith("/trip/"));
+
 export function Dock() {
   const path = usePathname();
   const [help, setHelp] = useState(false);
   const { pipHidden } = usePrefs();
   const item = (href: string, label: string, Icon: typeof Compass) => (
-    <Link href={href} aria-current={path === href ? "page" : undefined}
+    <Link href={href} aria-current={here(path, href) ? "page" : undefined}
       className="grid min-h-14 content-center justify-items-center gap-0.5 text-xs font-semibold text-slate aria-[current=page]:text-blue dark:aria-[current=page]:text-pick">
-      <Icon size={22} weight={path === href ? "fill" : "regular"} />
+      <Icon size={22} weight={here(path, href) ? "fill" : "regular"} />
       {label}
     </Link>
   );
@@ -52,7 +55,7 @@ export function Dock() {
     <>
       <nav aria-label="Quick" style={{ viewTransitionName: "site-dock" }} className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-paper pb-[env(safe-area-inset-bottom)] lg:hidden">
         {item("/explore", "Explore", Compass)}
-        {item("/trip/demo", "Foldlink", FolderOpen)}
+        {item("/foldlink", "Foldlink", FolderOpen)}
         <button type="button" onClick={() => setHelp(true)} className="grid justify-items-center text-xs font-semibold">
           <span className="-mt-5 grid size-14 place-items-center sm:-mt-6 sm:size-16 rounded-full bg-marigold shadow-lg ring-4 ring-sky">
             {pipHidden ? <Question size={28} className="text-[#10213f]" /> : <Pip className="size-9 sm:size-11" />}

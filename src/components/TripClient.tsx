@@ -9,6 +9,7 @@ import { ACTIVITIES, STAY_TIERS } from "@/lib/pricing";
 import { whatsappLink } from "@/lib/site";
 import { play } from "@/lib/sound";
 import type { Destination, Payment, StayTier, TripOptions, TripView } from "@/lib/types";
+import { refreshPlan } from "./FixedPlans";
 import { Pip, PipNote } from "./Pip";
 import { PriceBreakdown } from "./PriceBreakdown";
 
@@ -24,6 +25,8 @@ export function TripClient({ initial, destination }: { initial: TripView; destin
   const base = `/trips/${trip.id}`;
   // A chime for each good outcome: plan saved, payment recorded, link copied.
   useEffect(() => { if (notice && !notice.error) play("chime"); }, [notice]);
+  // A fixed plan on the home page shows what this page last showed: payments, travellers, nights.
+  useEffect(() => { refreshPlan(trip, destination); }, [trip, destination]);
   const name = (id: string) => trip.travellers.find((t) => t.id === id)?.name ?? "Traveller";
 
   async function run(fn: () => Promise<void>) {

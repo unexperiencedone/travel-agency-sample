@@ -227,7 +227,6 @@ export function PaperHero({ cards }: { cards: Postcard[] }) {
               <PostcardStrip cards={cards} />
               <div className="flex flex-wrap items-center gap-3">
                 <Link href="/plan" className="btn btn-primary">Plan my trip</Link>
-                <Link href="/trip/demo" className="btn btn-quiet !hidden sm:!inline-flex">See a sample Foldlink</Link>
               </div>
               {!flat && (
                 <div className="flex w-full flex-wrap items-center gap-x-5 text-sm font-semibold text-slate">

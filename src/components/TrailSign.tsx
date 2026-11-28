@@ -1,7 +1,6 @@
 "use client";
 import { motion } from "motion/react";
-import Link from "next/link";
-import { useState, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import { TRAVELLER_TYPES } from "@/lib/site";
 
 /** Pixel-art boards in public/images/pixel, drawn by assets/pixel/generate.py. Sizes are in art pixels. */
@@ -23,9 +22,11 @@ const Thread = () => SIDES.map((side) => (
   </span>
 ));
 
-/** "Who is coming along?" as an old trail sign that has been left out in the open for a long time. */
-export function TrailSign() {
-  const [chosen, setChosen] = useState("");
+/**
+ * "Who is coming along?" as an old trail sign that has been left out in the open for a long time. Each board is a
+ * toggle: tapping one chooses who is coming, tapping it again clears it.
+ */
+export function TrailSign({ chosen, onChoose }: { chosen: string; onChoose: (id: string) => void }) {
   return (
     <div data-trail-sign className="relative mx-auto w-full max-w-[24rem] pb-6">
       <div className="relative pt-10">
@@ -49,10 +50,10 @@ export function TrailSign() {
         <ul className="relative grid gap-3">
           {TRAVELLER_TYPES.map((t, i) => (
             <motion.li key={t.id} className="relative" initial={{ y: -26 }} whileInView={{ y: 0 }} viewport={{ once: true, amount: 0.6 }} transition={{ type: "spring", stiffness: 190, damping: 10, delay: i * 0.09 }}>
-              <Link href={`/explore?who=${t.id}`} onClick={() => setChosen(t.id)} data-chosen={chosen === t.id || undefined}
-                className="board plank text-[1.4rem]" style={art(`/images/pixel/plank-${i % 5}.png`, PLANK)}>
-                {t.label}
-              </Link>
+              <button type="button" aria-pressed={chosen === t.id} onClick={() => onChoose(chosen === t.id ? "" : t.id)} data-chosen={chosen === t.id || undefined}
+                className="board plank w-full text-[1.4rem]" style={art(`/images/pixel/plank-${i % 5}.png`, PLANK)}>
+                {t.label}{chosen === t.id && <span aria-hidden="true" className="ml-2 text-[1.1rem]">✓</span>}
+              </button>
               <Thread />
             </motion.li>
           ))}

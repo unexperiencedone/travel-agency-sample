@@ -2,17 +2,16 @@ import { Airplane, Bank, ShieldCheck, Stamp, UsersThree, VideoCamera } from "@ph
 import Image from "next/image";
 import Link from "next/link";
 import { fromPrice } from "@/components/DestinationCard";
-import { DestinationTabs } from "@/components/DestinationTabs";
-import { FoldlinkDemo } from "@/components/FoldlinkDemo";
+import { FixedPlans } from "@/components/FixedPlans";
 import { LeadForm } from "@/components/LeadForm";
 import { MoodProvider } from "@/components/Mood";
 import { MoodPicker } from "@/components/MoodPicker";
 import { PaperHero } from "@/components/PaperHero";
-import { Reveal } from "@/components/Reveal";
 import { Tour } from "@/components/Tour";
-import { TrailSign } from "@/components/TrailSign";
+import { TripMix } from "@/components/TripMix";
 import { FAQ, PLANS } from "@/data/content";
-import { themePhoto, TRAVELLER_TYPES } from "@/lib/site";
+import { toPlace } from "@/lib/places";
+import { themePhoto } from "@/lib/site";
 import { services } from "@/server/services";
 
 export const revalidate = 300;
@@ -28,61 +27,35 @@ const SERVICE_TILES = [
 
 export default async function Home() {
   const destinations = await services().catalog.list();
-  const vietnam = destinations.find((d) => d.slug === "vietnam") ?? destinations[0]!;
   return (
     <MoodProvider>
     <Tour>
       <PaperHero cards={destinations.map((d) => ({ slug: d.slug, name: d.name, moods: d.moods, nights: d.nights, price: fromPrice(d) }))} />
+      <FixedPlans />
       <MoodPicker destinations={destinations} tour="Tell me how you want to feel. I will bring the places." />
-      <FoldlinkDemo destination={vietnam} name={vietnam.name} tour="This is a Foldlink. Change anything and watch the price move." />
-      <DestinationTabs destinations={destinations} tour="Popular places, within India and around the world." />
+      <TripMix places={destinations.map((d) => toPlace(d, fromPrice(d)))} tour="Two shelves to start. Tell me who is coming and I will narrow them down." />
 
       <section data-tour="Visa, flights, forex and more. All requested online." className="section bg-paper" aria-labelledby="services-title">
-        <div className="wrap grid gap-8">
+        <div className="wrap grid gap-5 md:gap-8">
           <h2 id="services-title">Everything around the trip, online</h2>
-          <ul className="grid gap-4 md:auto-rows-[13rem] md:grid-cols-4">
+          {/* Phones: a 2 × 3 grid so all six fit on one screen. Wider screens: the mosaic. */}
+          <ul className="grid grid-cols-2 gap-3 md:auto-rows-[13rem] md:grid-cols-4 md:gap-4">
             {SERVICE_TILES.map(({ href, title, text, Icon, photo, span, tint }) => (
               <li key={href} className={`grid ${span}`}>
-                <Link href={href} className={`group relative grid min-h-44 content-end overflow-hidden rounded-[20px] p-5 ${photo ? "text-white" : (tint ?? "bg-sky")}`}>
+                <Link href={href} className={`group relative grid min-h-[8.5rem] content-end overflow-hidden rounded-[18px] p-3.5 md:min-h-44 md:rounded-[20px] md:p-5 ${photo ? "text-white" : (tint ?? "bg-sky")}`}>
                   {photo && <>
-                    <Image src={themePhoto(photo)} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="photo object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <Image src={themePhoto(photo)} alt="" fill sizes="(min-width: 768px) 50vw, 50vw" className="photo object-cover transition-transform duration-700 group-hover:scale-105" />
                     <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/10" />
                   </>}
                   <span className="relative grid gap-1">
-                    <Icon size={32} weight="duotone" />
-                    <h3 className="text-2xl">{title}</h3>
-                    <span className="max-w-[34ch]">{text}</span>
+                    <Icon size={32} weight="duotone" className="size-7 md:size-8" />
+                    <h3 className="text-lg leading-tight md:text-2xl">{title}</h3>
+                    <span className="line-clamp-2 max-w-[34ch] text-[13px] leading-snug md:line-clamp-none md:text-base">{text}</span>
                   </span>
                 </Link>
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      <section data-tour="Who is coming? Pick one and I will narrow it down." className="section max-md:!pt-6" aria-label="Who is coming along?">
-        <div className="wrap max-md:relative max-md:z-[25]">
-          {/* Phones get the hanging sign. Wider screens have room for all five photo cards in a row. */}
-          <div className="md:hidden">
-            <TrailSign />
-          </div>
-          <div className="hidden gap-6 md:grid">
-            <h2>Who is coming along?</h2>
-            <ul className="grid grid-cols-5 gap-4">
-              {TRAVELLER_TYPES.map((t, i) => (
-                <li key={t.id}>
-                  <Reveal delay={i * 0.06}>
-                    <Link href={`/explore?who=${t.id}`} className="group grid gap-2">
-                      <span className="relative block aspect-[3/4] overflow-hidden rounded-t-full rounded-b-[20px] bg-line">
-                        <Image src={themePhoto(t.id)} alt="" fill sizes="20vw" className="photo object-cover transition-transform duration-700 group-hover:scale-105" />
-                      </span>
-                      <span className="text-center font-display text-xl font-bold">{t.label}</span>
-                    </Link>
-                  </Reveal>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
       </section>
 

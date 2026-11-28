@@ -27,7 +27,7 @@ export const TRAVELLER_TYPES = [
 
 export const NAV = [
   { href: "/explore", label: "Explore" },
-  { href: "/trip/demo", label: "Foldlink" },
+  { href: "/foldlink", label: "Foldlink" },
   { href: "/visa", label: "Visa help" },
   { href: "/services", label: "Services" },
   { href: "/about", label: "About" },

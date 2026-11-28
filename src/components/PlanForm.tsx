@@ -8,6 +8,7 @@ import { ACTIVITIES, quoteTrip, STAY_TIERS } from "@/lib/pricing";
 import { TRAVELLER_TYPES } from "@/lib/site";
 import { play } from "@/lib/sound";
 import type { Destination, StayTier, TravellerType, TripView } from "@/lib/types";
+import { savePlan } from "./FixedPlans";
 import { PriceBreakdown } from "./PriceBreakdown";
 import { Sheet } from "./Sheet";
 
@@ -74,6 +75,7 @@ export function PlanForm({ destinations, initialSlug }: { destinations: Destinat
         travellers: draft.names.map((n, i) => n.trim() || `Traveller ${i + 1}`), options,
       });
       try { localStorage.removeItem(KEY); } catch { /* ignore */ }
+      savePlan(trip, dest);
       play("success");
       router.push(`/trip/${trip.id}`);
     } catch (err) {

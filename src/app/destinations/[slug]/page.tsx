@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { DestinationCard, fromPrice } from "@/components/DestinationCard";
+import { PickButton } from "@/components/Picker";
 import { rupees } from "@/lib/format";
 import { photo, TRAVELLER_TYPES } from "@/lib/site";
 import { services } from "@/server/services";
@@ -39,7 +40,10 @@ export default async function DestinationPage({ params }: PageProps<"/destinatio
           <div className="surface grid gap-4 p-5">
             <p><strong className="font-display text-3xl">{rupees(fromPrice(d))}</strong> <span className="text-slate">per person</span></p>
             <p className="text-sm text-slate">Sample for two sharing, {d.nights} nights, comfort stay, flights or rail, fees and taxes included.</p>
-            <Link href={`/plan?destination=${d.slug}`} className="btn btn-primary">Plan my trip</Link>
+            <div className="flex flex-wrap items-center gap-3">
+              <Link href={`/plan?destination=${d.slug}`} className="btn btn-primary">Plan my trip</Link>
+              <PickButton place={{ slug: d.slug, name: d.name, area: d.area, nights: d.nights, price: fromPrice(d) }} long className="!min-h-11 !text-base" />
+            </div>
           </div>
         </div>
       </div>

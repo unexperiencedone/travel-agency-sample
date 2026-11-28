@@ -2,9 +2,13 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Dock, Footer, Header } from "@/components/Chrome";
 import { PageTransition } from "@/components/PageTransition";
+import { Picker } from "@/components/Picker";
 import { PrefsProvider } from "@/components/Prefs";
 import { Sounds } from "@/components/Sounds";
+import { fromPrice } from "@/components/DestinationCard";
+import { toPlace } from "@/lib/places";
 import { SITE } from "@/lib/site";
+import { services } from "@/server/services";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -17,7 +21,9 @@ export const viewport: Viewport = {
   themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f6f8fc" }, { media: "(prefers-color-scheme: dark)", color: "#141414" }],
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  // The picker lists every destination on every page.
+  const places = (await services().catalog.list()).map((d) => toPlace(d, fromPrice(d)));
   return (
     <html lang="en-IN" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
@@ -30,6 +36,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </main>
           <Footer />
           <Dock />
+          <Picker places={places} />
         </PrefsProvider>
       </body>
     </html>
