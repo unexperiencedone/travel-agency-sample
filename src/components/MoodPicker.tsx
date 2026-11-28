@@ -5,6 +5,7 @@ import { MOODS } from "@/lib/site";
 import type { Destination } from "@/lib/types";
 import { DestinationCard } from "./DestinationCard";
 import { useMood } from "./Mood";
+import { SideScroller } from "./SideScroller";
 
 export function MoodPicker({ destinations, tour }: { destinations: Destination[]; tour: string }) {
   const { mood, setMood } = useMood();
@@ -21,11 +22,11 @@ export function MoodPicker({ destinations, tour }: { destinations: Destination[]
         <div className="min-w-0">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div key={mood} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.25 }}>
-              <ul className="rail !mx-0 !px-0" aria-label="Matching destinations">
+              <SideScroller label="Matching destinations">
                 {matches.map((d) => (
                   <li key={d.slug} className="grid w-[72vw] max-w-[19rem]"><DestinationCard d={d} sizes="19rem" morph={false} /></li>
                 ))}
-              </ul>
+              </SideScroller>
             </motion.div>
           </AnimatePresence>
         </div>
