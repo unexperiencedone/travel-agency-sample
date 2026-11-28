@@ -1,0 +1,164 @@
+# Website plan
+
+Evidence is in [01-research.md](01-research.md). Everything here is a proposal.
+
+## 1. Brand
+
+- **Working name:** Foldaway (placeholder; domain and trademark not checked)
+- **Tagline:** "One link. Whole trip."
+- **Hero headline:** "Where do you want to feel next?"
+- **Sub-line:** "Pick a mood. Get a trip with every rupee shown. Real planners, on call."
+- **Voice:** warm, short, specific. No "sooper deals", no fake urgency, no invented counters or reviews.
+
+## 2. Selling proposition: the Foldlink
+
+Every enquiry becomes one private web page that "unfolds" as the trip progresses. No app to install.
+
+| Stage | What the link shows |
+|---|---|
+| Quote | Day-by-day plan and an itemised total: stay, transport, fees, service charge, GST, TCS |
+| Tweak | Swap hotel, add a day, remove an activity; price updates and shows the difference |
+| Group | Friends open the same link, vote, and each pays their share; money status visible to all |
+| Visa | Per-person document checklist, upload, status timeline |
+| Trip | Today's plan, vouchers (saved offline), one-tap WhatsApp to the planner |
+| After | Receipts, photos, rebook |
+
+**Why this one:** it targets hidden charges, group money friction and distrust of online agencies at once, and it puts the emphasis on online service.
+**Honest limit:** group voting and split payment exist elsewhere. Our claim is the combination.
+**Needs the business to agree:** itemised service charge, quote validity period, refund rules, planner response time.
+
+## 3. Tour guide: a paper plane
+
+| Option | Verdict |
+|---|---|
+| Car | Fits road trips only; odd for flights and cruises |
+| Floating widget | Useful but has no personality; easy to mistake for a chat ad |
+| **Paper plane** | **Recommended.** Matches "fold/unfold", tiny as SVG, draws a route line, recognisable at 24 px |
+
+**"Pip", the plane, combined with a widget:**
+- Hero: Pip unfolds from a sheet and draws a dashed flight path.
+- Scroll: follows the path down the page, marking each section as a stop.
+- Dock: lands in the bottom bar as "Ask Pip" (search, help, WhatsApp handover).
+- Context: refolds into a boat (cruise), car (road trip) or train (rail).
+- States: loading, empty results, success (a stamp), error.
+- Limits: never covers content or buttons, no unprompted pop-ups, can be hidden, static under reduced motion, never the only way to do anything.
+
+## 4. Visual direction: "boarding pass meets origami"
+
+| Token | Hex | Use | Contrast checked |
+|---|---|---|---|
+| Ink | `#10213F` | Text | 15.1:1 on Sky |
+| Sky | `#F6F8FC` | Background | |
+| Flight blue | `#2447E8` | Primary action, links | White 6.7:1 |
+| Sunset | `#FF7A4D` | Accent | Ink 6.2:1 (use ink text) |
+| Palm | `#0B7A61` | Paid, approved | White 5.3:1 |
+| Marigold | `#FFD25A` | Highlights | Ink 11.2:1 |
+| Slate | `#52607A` | Secondary text | 6.0:1 on Sky |
+
+- **Type (downloaded):** Bricolage Grotesque (headings), Instrument Sans (body), Caveat (Pip's notes only). Check that the rupee sign renders from the latin-ext files.
+- **Motifs:** fold creases, perforated ticket edges, passport stamps, dashed routes.
+- **Photography:** large and warm, one colour grade across all sources.
+
+## 5. Mobile experience
+
+```
+┌──────────────────────────┐
+│ Foldaway          ☰      │
+│ Where do you want        │
+│ to feel next?            │
+│ [Slow] [Wild] [Romantic] │  mood chips
+│ ┌──────────────────────┐ │
+│ │ swipeable trip card  │ │  photo, 5N/6D, from ₹
+│ └──────────────────────┘ │
+│        - - ✈ - -         │  Pip's route
+├──────────────────────────┤
+│ Explore Trips ✈Pip Visa Help│  thumb-zone dock
+└──────────────────────────┘
+```
+
+- Bottom dock; primary action always within thumb reach.
+- Search as a 3-step bottom sheet: who, when (month or exact dates), budget.
+- Destination cards that unfold into detail (shared-element transition, plain fade as fallback).
+- Sticky price bar on trip pages with "See breakdown".
+- Targets at least 44 px, visible button alternatives for every swipe, 16 px inputs, correct keyboards.
+- Quote form: 4 fields first, details later; progress saved.
+- Offline vouchers; installable web app in a later phase.
+- Dark mode.
+
+## 6. Sitemap
+
+Home · Explore (mood, destination, traveller type, budget) · Trip detail · Plan my trip · Foldlink (private) · Visa hub and country pages · Services (flights and hotels, insurance, forex, group and corporate, consultation) · Deals · Stories and guides · About and verification · Contact · Policies (privacy, cancellation, terms)
+
+**Home order:** hero and mood finder → trending trips → how the Foldlink works (interactive demo) → destinations (India / World) → services → traveller types → real planners and proof → FAQ → call to action.
+
+## 7. Catalogue for launch
+
+- **Domestic:** Kerala, Rajasthan, Goa, Himachal, Ladakh, Andaman, Varanasi
+- **International:** Thailand, Vietnam, Bali, Dubai, Singapore, Maldives, Sri Lanka, Japan, Switzerland, Paris
+- **Collections:** Honeymoon, Family, Friends, Solo, Seniors, Spiritual, Short breaks, Visa-easy (verify entry rules before publishing)
+
+| Plan | For | Includes |
+|---|---|---|
+| **Sketch** (free) | Exploring | Itinerary draft, itemised estimate |
+| **Fold** (standard package) | Most trips | Booking, Foldlink, visa checklist, chat help |
+| **Fold Plus** | Complex or premium trips | Dedicated planner, video consult, priority help, visa document review |
+
+Fees and benefits are for the business to set. Sample prices on the demo must be labelled as samples.
+
+## 8. Technology
+
+- Next.js (App Router), TypeScript, Tailwind CSS
+- Motion for UI transitions; GSAP only for the scroll route; Pip as SVG first, Rive later if needed
+- Content in typed local files for the demo; database and CMS in phase 2
+- Payments (e.g. Razorpay), WhatsApp, auth, storage: phase 2, chosen then
+- Hosting on Vercel or your existing host
+
+**Quality targets:** LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1, WCAG 2.2 AA, tested at 360 px width. Awards depend on juries; these targets are what we control.
+
+## 9. Phases
+
+| Phase | Deliverable | Rough effort |
+|---|---|---|
+| 1 | Design system, Pip, home page mockup for approval | 2–3 days |
+| 2 | Front-end demo: home, explore, trip, plan flow, sample Foldlink (no real payments), visa hub | 5–8 days |
+| 3 | Polish: motion, accessibility, performance, SEO | 2–3 days |
+| 4 | Production: database, accounts, payments, uploads, admin, legal pages | 3–6 weeks, scoped separately |
+
+## 10. Assets
+
+| Folder | Contents |
+|---|---|
+| `assets/images/` | 101 original JPEGs with `photo-manifest.json` |
+| `assets/web/` | 800 px and 1600 px-max WebP copies |
+| `assets/fonts/` | 3 variable fonts (latin and latin-ext) |
+| `assets/icons/` | Lucide icons |
+| `assets/licenses/` | Font and icon licences |
+| `assets/CREDITS.md` | Licence, creator and source for each photo |
+
+- Many photos are CC BY or CC BY-SA and need visible credit. The ones used on the site are credited at `/credits`.
+- Some images are weak for hero use. Before launch, replace them with the agency's own or paid stock photography.
+- Not collected: video, 3D models, partner logos. Pip will be drawn as original artwork.
+
+## 11. Decisions needed
+
+1. Market and city (assumed India) | yes for India
+2. Agency name (or keep Foldaway for the demo) | go for the demo but remember to keep way for production keep endpoints exposed and already set in so we can just start by switching 
+3. Approve the Foldlink and the paper plane | the idea is awesome its approved
+4. Demo only, or production with payments | demo now, with production endpoints ready to switch (taken from answer 2)
+
+## 12. Build status
+
+The demo (phases 1 to 3) is built: 49 destinations, Foldlink, Pip, planner, visa hub and services. See [API and going live](03-api.md).
+
+Changes from this plan: motion uses Motion only (no GSAP), icons are Phosphor, Pip appears as a help button on phones.
+
+Home entrance and tour (added 28 November 2026): Pip glides in from the top right, unfolds into the opening page, folds again on scroll, flies a curly zig-zag route on all screen sizes while sections arrive beside it, and lands on the enquiry form. The entrance plays once per browser session and any click, key or scroll skips it. Reduced motion, "Animations" off or "Show Pip" off give a plain static page. This replaces the section 3 limits on covering content: the route runs in margins and gaps, but on narrow screens the plane and the dismissible tour note can pass over content. "Scroll to explore" was added at the requester's direction. Not built: offline vouchers, installable offline support, Deals, Stories and guides, receipts as downloads, and the "After" stage (photos, rebook). Production (phase 4) is not started.
+
+Hero revision (28 November 2026): the entrance is now one continuous curved flight (about 3.2 seconds) with a dashed trail, touchdown and unfold. The opening sheet is textured, torn-edged paper with the main fold at the left, left-aligned text, mood chips, draggable postcards with Shuffle (a swipeable card on phones), a pointer tilt and "Fly in again". Yellow is now the main button colour; blue remains for links and focus outlines (this changes the section 4 colour roles). Pip's nose turns around when the reader scrolls up.
+
+"Popular right now" is a drawer cabinet: eight place names stacked on the left, and the selected drawer slides out beside them, so phone readers do not scroll through a long card list. The India and world buttons are unchanged. Tour notes now close by themselves after five seconds.
+
+Phones (below 640px) use a smaller type scale. Buttons are 40px and chips 36px tall visually, with an invisible margin that keeps the touch target at about 44px. Form fields stay at 16px text to prevent iPhone zoom.
+
+Page changes use the browser View Transitions feature: the new page slides in from the right or left according to tab order, while the header and bottom bar stay still. Browsers without the feature, and readers with animations off, get an instant change.
+
