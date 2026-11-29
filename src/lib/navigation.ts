@@ -9,3 +9,9 @@ const position = (path: string) => {
 
 export const slideType = (from: string, to: string): "nav-back" | "nav-forward" =>
   position(to) < position(from) ? "nav-back" : "nav-forward";
+
+/**
+ * The address path as the site means it. When Vercel regenerates the cached home page in the background, the page
+ * can carry "/index" as its address instead of "/", and every check for the home page then misses it.
+ */
+export const sitePath = (path: string) => (path === "/index" || path.startsWith("/index/") ? path.slice(6) || "/" : path);

@@ -2,13 +2,14 @@
 import { Check, DotsSixVertical, Plus, X } from "@phosphor-icons/react/dist/ssr";
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { rupees } from "@/lib/format";
 import { localList } from "@/lib/localStore";
 import { budgetLine, type Place } from "@/lib/places";
 import { photo } from "@/lib/site";
 import { showOnStage, useStage } from "@/lib/stage";
+import { usePath } from "@/lib/usePath";
 
 /** What the picker keeps about each picked place: enough to compare without loading anything. */
 export interface Pick { slug: string; name: string; area: string; nights: number; price: number }
@@ -59,7 +60,7 @@ export function Picker({ places }: { places: Place[] }) {
   const picks = usePicks();
   const stage = useStage();
   const router = useRouter();
-  const path = usePathname();
+  const path = usePath();
   const [open, setOpen] = useState(false);
   const [chip, setChip] = useState("all");
   const [nudge, setNudge] = useState(0);

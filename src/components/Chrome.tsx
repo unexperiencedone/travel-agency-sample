@@ -1,9 +1,9 @@
 "use client";
 import { CaretLeft, Compass, FolderOpen, Question, Stamp } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { NAV, SITE, whatsappLink } from "@/lib/site";
+import { usePath } from "@/lib/usePath";
 import { InstallApp } from "./InstallApp";
 import { Pip, type PipForm } from "./Pip";
 import { usePrefs } from "./Prefs";
@@ -15,7 +15,7 @@ import { SoundToggle } from "./Sounds";
  * small "Home" link in the top left corner: the bottom bar already holds the navigation, and the page gets the room.
  */
 export function Header() {
-  const path = usePathname();
+  const path = usePath();
   const [help, setHelp] = useState(false);
   const home = path === "/";
   return (
@@ -63,7 +63,7 @@ export function Header() {
 const here = (path: string, href: string) => path === href || (href === "/foldlink" && path.startsWith("/trip/"));
 
 export function Dock() {
-  const path = usePathname();
+  const path = usePath();
   const [help, setHelp] = useState(false);
   const { pipHidden } = usePrefs();
   const item = (href: string, label: string, Icon: typeof Compass) => (
