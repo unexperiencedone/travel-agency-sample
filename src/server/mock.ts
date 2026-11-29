@@ -5,14 +5,18 @@ import { balances, quoteTrip } from "../lib/pricing.ts";
 import type { Destination, Lead, Trip, TripView, Traveller } from "../lib/types.ts";
 import type { Services } from "./contracts.ts";
 import { ApiError, notFound } from "./errors.ts";
+import { tripStore } from "./tripStore.ts";
 
-/** In-memory demo backend. Data is lost on restart and is not shared between server instances. */
-export const MAX_TRIPS = 500;
+/**
+ * Demo backend. Trips are kept by tripStore (Redis when connected, so every server instance sees them; memory
+ * otherwise). Each change loads the trip, edits it and saves it back. Leads are not kept: the demo only returns a
+ * reference, and personal details stay out of the store.
+ */
 export const SAMPLE_TRIP_ID = "demo";
 
-interface Store { trips: Map<string, Trip>; leads: Lead[] }
+interface Store { leads: Lead[] }
 const g = globalThis as typeof globalThis & { __foldaway?: Store };
-const store: Store = (g.__foldaway ??= { trips: new Map(), leads: [] });
+const store: Store = (g.__foldaway ??= { leads: [] });
 
 const token = (bytes = 16) => randomBytes(bytes).toString("base64url");
 const traveller = (name: string): Traveller => ({ id: token(6), name, vote: null, documents: {} });
@@ -52,11 +56,17 @@ function sampleTrip(): Trip {
   return trip;
 }
 
-function load(id: string): Trip {
-  if (id === SAMPLE_TRIP_ID && !store.trips.has(id)) store.trips.set(id, sampleTrip());
-  const trip = store.trips.get(id);
-  if (!trip) throw notFound("Trip");
-  return trip;
+async function load(id: string): Promise<Trip> {
+  const trip = await tripStore().get(id);
+  if (trip) return trip;
+  if (id === SAMPLE_TRIP_ID) return sampleTrip();
+  throw notFound("Trip");
+}
+
+/** Saves a changed trip and returns what the client sees. The sample trip is rebuilt on demand and never saved. */
+async function saved(trip: Trip): Promise<TripView> {
+  if (trip.id !== SAMPLE_TRIP_ID) await tripStore().save(trip);
+  return view(trip);
 }
 
 function member(trip: Trip, travellerId: string): Traveller {
@@ -73,10 +83,6 @@ export const mock: Services = {
   trips: {
     async create(input) {
       destination(input.destinationSlug);
-      if (store.trips.size >= MAX_TRIPS) {
-        const oldest = [...store.trips.keys()].find((k) => k !== SAMPLE_TRIP_ID);
-        if (oldest) store.trips.delete(oldest);
-      }
       const trip: Trip = {
         ...input,
         id: token(),
@@ -84,45 +90,44 @@ export const mock: Services = {
         payments: [],
         createdAt: new Date().toISOString(),
       };
-      store.trips.set(trip.id, trip);
-      return view(trip);
+      return saved(trip);
     },
     async get(id) {
       try {
-        return view(load(id));
+        return view(await load(id));
       } catch (e) {
         if (e instanceof ApiError && e.status === 404) return null;
         throw e;
       }
     },
     async update(id, changes) {
-      const trip = load(id);
+      const trip = await load(id);
       trip.options = { ...trip.options, ...changes };
-      return view(trip);
+      return saved(trip);
     },
     async addTraveller(id, name) {
-      const trip = load(id);
+      const trip = await load(id);
       if (trip.travellers.length >= 12) throw new ApiError(409, "group_full", "A trip can hold 12 travellers.");
       trip.travellers.push(traveller(name));
-      return view(trip);
+      return saved(trip);
     },
     async vote(id, travellerId, stay) {
-      const trip = load(id);
+      const trip = await load(id);
       member(trip, travellerId).vote = stay;
-      return view(trip);
+      return saved(trip);
     },
     async recordDocument(id, { travellerId, documentId }) {
-      const trip = load(id);
+      const trip = await load(id);
       const allowed = documentChecklist(destination(trip.destinationSlug).region);
       if (!allowed.some((d) => d.id === documentId)) throw notFound("Document type");
       // Demo records the status only. No file content is received or stored.
       member(trip, travellerId).documents[documentId] = "received";
-      return view(trip);
+      return saved(trip);
     },
   },
   payments: {
     async checkout(tripId, travellerId) {
-      const trip = load(tripId);
+      const trip = await load(tripId);
       member(trip, travellerId);
       const due = view(trip).balances.find((b) => b.travellerId === travellerId)!.due;
       if (due <= 0) throw new ApiError(409, "nothing_due", "This share is already paid.");
@@ -131,12 +136,13 @@ export const mock: Services = {
         reference: `DEMO-${token(4).toUpperCase()}`, createdAt: new Date().toISOString(),
       };
       trip.payments.push(payment);
-      return { status: "paid", payment, trip: view(trip) };
+      return { status: "paid", payment, trip: await saved(trip) };
     },
     async applyEvent({ tripId, paymentId, status }) {
-      const payment = load(tripId).payments.find((p) => p.id === paymentId);
+      const trip = await load(tripId);
+      const payment = trip.payments.find((p) => p.id === paymentId);
       if (!payment) throw notFound("Payment");
-      if (payment.status === "pending") payment.status = status; // repeat events are ignored
+      if (payment.status === "pending") { payment.status = status; await saved(trip); } // repeat events are ignored
     },
   },
   leads: {
