@@ -127,7 +127,7 @@ export function Picker({ places }: { places: Place[] }) {
           <motion.button ref={tab} key="tab" type="button" onClick={openDrawer} aria-haspopup="dialog"
             aria-label={picks.length ? `Open the picker: ${picks.length} picked` : `Open the picker: all ${places.length} destinations`}
             initial={{ x: "110%" }} animate={{ x: 0 }} exit={{ x: "110%" }} transition={{ type: "spring", visualDuration: 0.35, bounce: 0.2 }}
-            className={`fixed right-0 top-1/2 z-40 grid -translate-y-1/2 ${path === "/" ? "max-lg:hidden" : ""} justify-items-center gap-1.5 rounded-l-[16px] bg-deep py-3 pl-1.5 pr-2 text-white shadow-[0_10px_30px_-12px_rgb(0_0_0/.6)]`}>
+            className="fixed right-0 top-1/2 z-40 grid -translate-y-1/2 justify-items-center gap-1.5 rounded-l-[16px] bg-deep py-3 pl-1.5 pr-2 text-white shadow-[0_10px_30px_-12px_rgb(0_0_0/.6)]">
             <motion.span key={nudge} initial={nudge ? { scale: 1.5 } : false} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 500, damping: 14 }}
               className={`grid size-6 place-items-center rounded-full text-xs font-bold ${picks.length ? "bg-marigold text-[#10213f]" : "bg-white/15"}`}>
               {picks.length || places.length}
