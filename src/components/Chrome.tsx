@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { NAV, SITE, whatsappLink } from "@/lib/site";
+import { InstallApp } from "./InstallApp";
 import { Pip, type PipForm } from "./Pip";
 import { usePrefs } from "./Prefs";
 import { Sheet } from "./Sheet";
@@ -119,6 +120,7 @@ function HelpSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
       {chat
         ? <a href={chat} target="_blank" rel="noopener noreferrer" className="btn btn-quiet">Chat on WhatsApp</a>
         : <Link href="/about#contact" onClick={onClose} className="btn btn-quiet">Send us a message</Link>}
+      <InstallApp />
       <fieldset className="grid gap-1 border-t border-line pt-3">
         <legend className="sr-only">Display settings</legend>
         <label className="flex min-h-11 items-center justify-between">Show Pip

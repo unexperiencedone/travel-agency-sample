@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Dock, Footer, Header } from "@/components/Chrome";
+import { AppShell } from "@/components/InstallApp";
 import { PageTransition } from "@/components/PageTransition";
 import { Picker } from "@/components/Picker";
 import { PrefsProvider } from "@/components/Prefs";
@@ -15,6 +16,9 @@ export const metadata: Metadata = {
   title: { default: `${SITE.name}: ${SITE.tagline}`, template: `%s | ${SITE.name}` },
   description: "Trips within India and abroad with every rupee shown, on one shareable link.",
   robots: { index: false, follow: false }, // Demo build: change before production.
+  applicationName: SITE.name,
+  // Added to an iPhone home screen, it opens full screen like the Android app.
+  appleWebApp: { capable: true, title: SITE.name, statusBarStyle: "default" },
 };
 export const viewport: Viewport = {
   viewportFit: "cover",
@@ -29,6 +33,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       <body>
         <PrefsProvider>
           <Sounds />
+          <AppShell />
           <a href="#main" className="btn btn-primary fixed left-4 top-2 z-50 -translate-y-24 focus:translate-y-0">Skip to content</a>
           <Header />
           <main id="main" className="overflow-x-clip">
